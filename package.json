@@ -44,6 +44,7 @@
     "./thread/ports": "./thread/src/ports/index.mjs",
     "./thread/remote-mode": "./thread/src/local/remote-mode.mjs",
     "./thread/kit": "./thread/src/kit.mjs",
+    "./thread/types": "./thread/src/workspace/workspace.type.mjs",
     "./sync": "./sync/index.mjs",
     "./presets/*": "./presets/*.mjs",
     "./tsconfig/*": "./tsconfig/*",

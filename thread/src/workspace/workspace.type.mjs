@@ -1,5 +1,9 @@
 /* @layer tooling-scripts @kind types */
 /**
+ * @typedef {import('../launch/state-hooks.mjs').StatesHook} StatesHook
+ */
+
+/**
  * @typedef {object} WorktreeContext
  * @property {string} name
  * @property {string} path the worktree directory
