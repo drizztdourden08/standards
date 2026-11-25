@@ -275,6 +275,29 @@ Extensions load with `require()`, which Node 24 runs on ES modules, so the facto
 
 The core allows `{Name}.usage.ts` in every component folder and requires it nowhere. A design system that wants one in each of its parts says so in its own extension: Tessera's requires it in the `parts` folders of `tessera.config.json`, so a Tessera app gets the rule by installing Tessera. Discovery reads dependencies only, so the package that declares an extension lists it in its own repo: `extensions: ['./standards.extension.mjs']`.
 
+## The thread tool
+
+`standards/thread` is the repo tooling of a working thread: one command, `thread`, that creates and removes worktrees, launches the app of a worktree on its own ports and user data, opens and merges pull requests, cuts releases, runs the CI gate on this machine and replays local work to the remote. A repo describes itself in `brock.workspace.mjs` (`defineWorkspace`) and may name its own command, installed with `thread link`.
+
+| Verb | Does |
+|---|---|
+| `worktree` | create, commit, refresh, finish and remove a thread worktree |
+| `launch` | start the app of a worktree, dev or `--prod`, with its own port slot and user data |
+| `pr` | open, push, status and merge a pull request, on GitHub or locally |
+| `release` | cut a release from its note, on GitHub or with `--local` |
+| `ci` | run the gate steps of the repo's workflow here |
+| `replay` | plan and run the replay of local work to the remote |
+
+Three exports:
+
+- `@drizztdourden08/standards/thread`: `defineWorkspace`, `definePlugin`, `loadWorkspace`, `serveTarget`, `electronTarget`, the launcher helpers and the release note helpers.
+- `@drizztdourden08/standards/thread/cli`: `runThreadCli`, `runThreadBin` and `threadVerbNames`. Each takes an optional layer (extra verbs, commands, provision and after-create steps) as the last argument. A repo command forwards to `runThreadCli` before it handles its own words.
+- `@drizztdourden08/standards/thread/ports`: `portFor`, `portSlotOf`, `derivePortBase`, `freePortSlot` and the port constants.
+
+`electronTarget({ ensureBinary })` takes a function `(appDir, log) => binaryPath`; without it the electron of the app's own `node_modules` is used.
+
+`THREAD_GLOBAL_PREFIX` names the global npm prefix the repo launcher searches for the global install. `BROCK_GLOBAL_PREFIX` is read when it is not set.
+
 ## Templates and bases
 
 | Path | Use |
