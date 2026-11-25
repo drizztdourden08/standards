@@ -1,5 +1,11 @@
 # @drizztdourden08/standards
 
+## 0.18.1
+
+### Patch Changes
+
+- 4faf6c4: `standards/thread/types` exports the thread typedefs (`ThreadContext`, `Workspace`, `Verb`, `ThreadLayer`, `StatesHook` and the rest), so a layer can name them in its JSDoc.
+
 ## 0.18.0
 
 ### Minor Changes
