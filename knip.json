@@ -3,5 +3,5 @@
   "entry": ["stylelint/rules/*.mjs", "presets/*.mjs", "tests/**/*.test.mjs", "cli/related-tests-child.mjs", "bin/*.mjs"],
   "project": ["**/*.mjs"],
   "ignoreDependencies": ["stylelint-config-standard"],
-  "ignoreBinaries": ["standards"]
+  "ignoreBinaries": ["standards", "where", "coord"]
 }

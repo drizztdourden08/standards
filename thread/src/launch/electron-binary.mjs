@@ -24,7 +24,7 @@ const packageDirOf = (requireFromApp) => {
 /**
  * @param {string} appDir
  * @param {(message: string) => void} log
- * @returns {string} the electron binary of the app's node_modules: present, or downloaded by its install script
+ * @returns {string} the electron binary of the app
  */
 const ensureElectronBinary = (appDir, log) => {
   const requireFromApp = createRequire(join(appDir, 'package.json'));
