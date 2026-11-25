@@ -20,9 +20,10 @@ const ownBin = (pkg, name) => {
 /**
  * @param {string} rootDir the repo root, holding package.json and brock.workspace.mjs
  * @param {boolean} force
+ * @param {{ globalPackage?: string | null }} [options]
  * @returns {{ name: string, mode: 'launcher', file: string, written: boolean, fields: string[] } | { name: string, mode: 'forward', file: string, delegates: boolean }}
  */
-const linkLauncher = (rootDir, force) => {
+const linkLauncher = (rootDir, force, options = {}) => {
   const pkgFile = join(rootDir, 'package.json');
   if (!existsSync(pkgFile) || !existsSync(join(rootDir, WORKSPACE_FILE))) {
     throw new Error(`${rootDir} has no package.json and ${WORKSPACE_FILE}; run this at the repo root`);
@@ -31,7 +32,7 @@ const linkLauncher = (rootDir, force) => {
   const name = launcherName(rootDir, String(pkg.name ?? '').replace(/^@[^/]+\//, ''));
   const own = ownBin(pkg, name);
   const file = own?.replace(/^\.\//, '') ?? null;
-  if (file === null || file === `bin/${name}.mjs`) return { name, mode: 'launcher', ...installLauncher(rootDir, name, force) };
+  if (file === null || file === `bin/${name}.mjs`) return { name, mode: 'launcher', ...installLauncher(rootDir, name, force, options) };
   const source = existsSync(join(rootDir, file)) ? readFileSync(join(rootDir, file), 'utf8') : '';
   return { name, mode: 'forward', file, delegates: source.includes(DELEGATE) };
 };

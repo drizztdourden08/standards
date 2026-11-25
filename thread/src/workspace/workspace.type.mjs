@@ -86,7 +86,7 @@
  * @property {string} name the alias and the instance prefix
  * @property {Record<string, LaunchTarget>} targets the first is the default
  * @property {(rootDir: string) => LaunchTarget | null} [defaultTarget] the target of a workspace that declares none
- * @property {{ webBuild?: string[], packageBuild?: string[] }} [commands] the build commands of the mobile and linux verbs
+ * @property {{ webBuild?: string[], packageBuild?: string[], gate?: string[] }} [commands] build and gate argv lists
  * @property {ProvisionStep[]} provision
  * @property {{ staleDirs: string[], steps: BuildStep[] }} build
  * @property {(string | Plugin)[]} plugins
@@ -99,7 +99,8 @@
 /**
  * @typedef {object} ThreadLayer what the app family on top of the core brings
  * @property {Record<string, Verb>} verbs
- * @property {{ webBuild?: readonly string[], packageBuild?: readonly string[] }} commands defaults for workspace.commands
+ * @property {{ webBuild?: readonly string[], packageBuild?: readonly string[], gate?: readonly string[] }} commands defaults for workspace.commands
+ * @property {string | null} [globalPackage] the global package the launcher may install
  * @property {ProvisionStep[]} provision runs before the workspace steps
  * @property {AfterCreateStep[]} afterCreate
  * @property {((rootDir: string) => LaunchTarget | null) | null} defaultTarget the target of a workspace file that is missing

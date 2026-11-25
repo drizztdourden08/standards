@@ -14,7 +14,7 @@ thread <verb> ...        run a thread verb: ${threadVerbNames(layer).join(', ')}
  */
 const runThreadCli = async (argv, cwd = process.cwd(), layer = EMPTY_LAYER) => {
   const [word, ...rest] = argv;
-  if (word === 'link') return runLink(rest, cwd);
+  if (word === 'link') return runLink(rest, cwd, { globalPackage: layer.globalPackage ?? null });
   if (threadVerbNames(layer).includes(word)) return runThread(argv, layer);
   return null;
 };

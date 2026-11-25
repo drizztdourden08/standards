@@ -49,12 +49,13 @@ const wirePackageJson = (rootDir, name) => {
  * @param {string} rootDir the repo root
  * @param {string} name the command name
  * @param {boolean} force
+ * @param {{ globalPackage?: string | null }} [options]
  * @returns {{ file: string, written: boolean, fields: string[] }}
  */
-const installLauncher = (rootDir, name, force) => {
+const installLauncher = (rootDir, name, force, options = {}) => {
   const file = `bin/${name}.mjs`;
   const target = join(rootDir, file);
-  const source = launcherSource(name);
+  const source = launcherSource(name, options);
   const current = existsSync(target) ? readFileSync(target, 'utf8').replace(/\r\n/g, '\n') : null;
   const written = force || current !== source;
   if (written) {

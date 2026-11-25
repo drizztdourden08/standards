@@ -1,5 +1,5 @@
 /* @layer tooling-scripts @kind logic */
-import { GATE_FALLBACK, INSTALL_STEP, LOCALPKG_INSTALL_COMMAND, STANDARDS_CI } from './ci.constants.mjs';
+import { GATE_COMMAND, INSTALL_STEP, LOCALPKG_INSTALL_COMMAND, STANDARDS_CI } from './ci.constants.mjs';
 import { inRunOrder, scriptStep } from './gate-steps.mjs';
 import { isGithubOnly } from './github-only.mjs';
 import { inNeedsOrder, readWorkflow } from './workflow-jobs.mjs';
@@ -7,16 +7,22 @@ import { planJob } from './workflow-steps.mjs';
 
 const shortName = (step) => step.name.split(' / ').slice(1).join(' / ') || step.name;
 
-const gateFor = (job, scripts, scope = null) => {
+const gateFallback = (workspace) => {
+  const words = workspace.commands?.gate ?? GATE_COMMAND;
+  const command = words.join(' ');
+  return { name: words.slice(['run', 'exec'].includes(words[1]) ? 2 : 1).join(' '), command };
+};
+
+const gateFor = (job, scripts, scope = null, workspace = {}) => {
   const id = job?.id ?? 'gate';
   const place = { job: id, jobId: id, needs: job?.needs ?? [], always: false };
   const install = { ...INSTALL_STEP, ...place };
-  if (!scripts) return [install, { ...GATE_FALLBACK, ...place }];
+  if (!scripts) return [install, { ...gateFallback(workspace), ...place }];
   return [install, ...inRunOrder(scripts).map((script) => scriptStep(script, place, scope))];
 };
 
 const stepsOfJob = (job, workflow, request) => {
-  if (STANDARDS_CI.test(job.uses ?? '')) return gateFor(job, request.workspace.gate?.scripts ?? job.scripts, request.scope);
+  if (STANDARDS_CI.test(job.uses ?? '')) return gateFor(job, request.workspace.gate?.scripts ?? job.scripts, request.scope, request.workspace);
   return isGithubOnly(job) ? [] : planJob(job, workflow, request);
 };
 
@@ -80,7 +86,7 @@ const standaloneGate = (workflow, workspace, scope) => {
   if (workflow.jobs.some((entry) => STANDARDS_CI.test(entry.uses ?? ''))) return [];
   const scripts = workspace.gate?.scripts ?? null;
   const ownJobs = workflow.jobs.some((entry) => !entry.uses && entry.steps.length > 0);
-  return scripts || !ownJobs ? gateFor(null, scripts, scope) : [];
+  return scripts || !ownJobs ? gateFor(null, scripts, scope, workspace) : [];
 };
 
 /**

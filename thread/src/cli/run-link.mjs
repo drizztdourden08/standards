@@ -10,11 +10,12 @@ const FORWARD_HINT = `  import { runThreadCli } from '@drizztdourden08/standards
 /**
  * @param {string[]} args the words after link
  * @param {string} cwd the repo root
+ * @param {{ globalPackage?: string | null }} [options]
  * @returns {number} exit code
  */
-const runLink = (args, cwd) => {
+const runLink = (args, cwd, options = {}) => {
   try {
-    const result = linkLauncher(cwd, args.includes('--force'));
+    const result = linkLauncher(cwd, args.includes('--force'), options);
     if (result.mode === 'launcher') {
       const changed = [result.written ? result.file : null, ...result.fields].filter(Boolean);
       console.log(changed.length ? `${result.name}: wrote ${changed.join(', ')}` : `${result.name}: the launcher is already in place`);

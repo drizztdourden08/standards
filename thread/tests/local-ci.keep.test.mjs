@@ -97,8 +97,10 @@ describe('K1 the step plan', { tags: ['standard'] }, () => {
     expect(plan.map((step) => [step.name, step.required])).toEqual([['install', true], ['typecheck', false], ['test', true]]);
   });
 
-  it('falls back to brock gate, narrows to a job or to named steps, and refuses unknown names', () => {
-    expect(planSteps({ workspace }).map((step) => step.command)).toEqual(['pnpm install --offline --frozen-lockfile', 'pnpm exec brock gate']);
+  it('falls back to the gate command, narrows to a job or to named steps, and refuses unknown names', () => {
+    expect(planSteps({ workspace }).map((step) => step.command)).toEqual(['pnpm install --offline --frozen-lockfile', 'pnpm run gate']);
+    const brock = { ...workspace, commands: { gate: ['pnpm', 'exec', 'brock', 'gate'] } };
+    expect(planSteps({ workspace: brock }).map((step) => [step.name, step.command]).at(-1)).toEqual(['brock gate', 'pnpm exec brock gate']);
     expect(planSteps({ workspace, workflowText: WORKFLOW, job: 'upgrade' }).map((step) => step.name)).toEqual(['upgrade / echo hi']);
     expect(planSteps({ workspace, workflowText: WORKFLOW, only: ['lint'] }).map((step) => step.name)).toEqual(['install', 'lint']);
     expect(() => planSteps({ workspace, workflowText: WORKFLOW, only: ['nope'] })).toThrow(/No step named "nope"/);
