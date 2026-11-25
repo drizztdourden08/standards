@@ -59,7 +59,6 @@ const startProd = (appDir, args, log, ensureBinary) => {
 
 /**
  * @typedef {(request: BeforeLaunchRequest) => Promise<(start: () => import('node:child_process').ChildProcess) => Promise<import('node:child_process').ChildProcess> | import('node:child_process').ChildProcess>} BeforeLaunch
- * Runs before the app starts and returns the function that starts it, so a layer can sync, wait or restore around the spawn.
  */
 
 /**
