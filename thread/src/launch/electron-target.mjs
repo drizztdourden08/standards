@@ -64,7 +64,6 @@ const startProd = (appDir, args, log, ensureBinary) => {
 
 /**
  * @param {{ app?: string, userData?: string, states?: import('./state-hooks.mjs').StatesHook | null, beforeLaunch?: BeforeLaunch | null, buildIfStale?: ((appDir: string) => string | null) | null, ensureBinary?: ((appDir: string, log: (message: string) => void) => string) | null }} [options]
- * ensureBinary returns the path of the electron binary and may restore or store it around the plain lookup; none means the app's own node_modules.
  * @returns {import('../workspace/workspace.type.mjs').LaunchTarget}
  */
 const electronTarget = ({ app = '.', userData = '.user-data', states = null, beforeLaunch = null, buildIfStale = null, ensureBinary = null } = {}) => {
