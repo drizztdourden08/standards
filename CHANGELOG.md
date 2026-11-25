@@ -1,5 +1,11 @@
 # @drizztdourden08/standards
 
+## 0.18.0
+
+### Minor Changes
+
+- dd21f93: `standards/thread/kit` exports the helpers a layer builds its verbs from: argument flags, git and gh calls, the log, json files, worktree paths and verbs, launch readiness and state hooks, links and yaml scalars.
+
 ## 0.17.0
 
 ### Minor Changes
