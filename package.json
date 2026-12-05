@@ -3,7 +3,7 @@
   "version": "0.18.2",
   "description": "The shared rules of every drizztdourden08 repo: ESLint, stylelint and markdownlint rules, the writing gate, the structure and prose checks, tsconfig, knip and jscpd bases, templates and reusable workflows, with one extension API.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "author": {
     "name": "drizztdourden_",
     "email": "drizztdourden08@users.noreply.github.com"
