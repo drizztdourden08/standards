@@ -1,5 +1,11 @@
 # @drizztdourden08/standards
 
+## 0.18.3
+
+### Patch Changes
+
+- 41faf6b: Standards is now MIT licensed, with an MIT LICENSE file at the repo root.
+
 ## 0.18.2
 
 ### Patch Changes
