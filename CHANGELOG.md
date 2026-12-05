@@ -1,5 +1,11 @@
 # @drizztdourden08/standards
 
+## 0.18.2
+
+### Patch Changes
+
+- 11665cd: The generated app launcher no longer has a nested ternary in `findGlobal`, so the launcher a project writes passes its own lint.
+
 ## 0.18.1
 
 ### Patch Changes
