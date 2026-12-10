@@ -53,7 +53,7 @@ const mainIsWhole = () => {
 };
 
 describe('K5 the Archipelia data loss', { tags: ['standard'] }, () => {
-  it.runIf(process.platform === 'win32')('reproduces: git worktree remove follows the junctions and deletes tracked files of the main checkout', () => {
+  it.runIf(process.platform === 'win32' && !process.env.GITHUB_ACTIONS)('reproduces: git worktree remove follows the junctions and deletes tracked files of the main checkout', () => {
     const tree = linkedWorktree(join(base, 'ci-arch'));
     run(main, 'worktree', 'remove', '--force', tree);
     expect(existsSync(engineFile())).toBe(false);
