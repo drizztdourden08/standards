@@ -1,5 +1,11 @@
 # @drizztdourden08/standards
 
+## 0.18.4
+
+### Patch Changes
+
+- 45bb245: A failed offline install in `ci` now says to run again with `--localpkg` when the commit needs local builds.
+
 ## 0.18.3
 
 ### Patch Changes
