@@ -3,19 +3,22 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { isAbsolute, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { stepsOf } from './define-plugin.mjs';
 
 const PLUGIN_PACKAGE = /brock-plugin-/;
 const PLUGIN_FOLDER = /^brock-plugin-/;
 
+const withDefaults = (plugin) => ({ ...plugin, targets: plugin.targets ?? {}, guards: plugin.guards ?? [], steps: stepsOf(plugin.steps) });
+
 const importPlugin = async (rootDir, entry) => {
-  if (typeof entry !== 'string') return entry;
+  if (typeof entry !== 'string') return withDefaults(entry);
   const isPath = entry.startsWith('.') || isAbsolute(entry);
   const target = isPath ? resolve(rootDir, entry) : createRequire(join(rootDir, 'package.json')).resolve(entry);
   const file = isPath && existsSync(join(target, 'index.mjs')) ? join(target, 'index.mjs') : target;
   const mod = await import(pathToFileURL(file).href);
   const loaded = mod.default ?? mod.plugin;
   if (!loaded?.name || !loaded.verbs) throw new Error(`plugin "${entry}" exports neither a default nor a "plugin" definePlugin({ ... }).`);
-  return loaded;
+  return withDefaults(loaded);
 };
 
 const declaredPluginPackages = (rootDir) => {

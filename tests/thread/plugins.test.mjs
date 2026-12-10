@@ -56,8 +56,19 @@ describe('K1 loadPlugins', { tags: ['critical'] }, () => {
     });
     const listed = { name: 'a', verbs: { alpha: { run: () => 0 } } };
     const { plugins, verbs } = await loadPlugins(root, { plugins: [listed] });
-    expect(plugins).toEqual([listed]);
+    expect(plugins).toEqual([{ ...listed, targets: {}, guards: [], steps: { provision: [], build: [], afterCreate: [] } }]);
     expect(Object.keys(verbs)).toEqual(['alpha']);
+  });
+
+  it('gives a plugin written for an older standards every steps list', async () => {
+    const root = tree({
+      'package.json': '{}',
+      '.one/tools/brock-plugin-a/index.mjs': "export default { name: 'a', verbs: {}, steps: { provision: [{ name: 'p', run: () => 0 }], build: [] } };\n",
+    });
+    const [loaded] = (await loadPlugins(root, { plugins: [] })).plugins;
+    expect(loaded.steps.afterCreate).toEqual([]);
+    expect(loaded.steps.provision).toHaveLength(1);
+    expect(loaded.guards).toEqual([]);
   });
 
   it('still refuses two different plugins that define one verb', async () => {

@@ -26,4 +26,4 @@ const definePlugin = (plugin) => {
   return Object.freeze({ name, verbs, targets, steps: stepsOf(steps), guards, ...(workflows ? { workflows } : {}) });
 };
 
-export { definePlugin };
+export { definePlugin, stepsOf };
