@@ -46,7 +46,7 @@ describe('K3 the shared store survives damage', { tags: ['standard'] }, () => {
     expect(readdirSync(users)).toHaveLength(1);
     expect(name).toMatch(/^[0-9a-f]{40}\.json$/);
     const record = JSON.parse(readFileSync(join(users, name), 'utf8'));
-    expect(record).toMatchObject({ worktree: realpathSync(target), repo: source });
+    expect(record).toMatchObject({ worktree: realpathSync.native(target), repo: source });
     expect(typeof record.createdAt).toBe('string');
     await clone(freshCheckout(), source);
     expect(readdirSync(users)).toHaveLength(2);
