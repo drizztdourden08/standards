@@ -4,6 +4,10 @@
   "minLines": 5,
   "format": ["typescript", "tsx", "javascript", "css"],
   "ignore": ["**/node_modules/**", "**/dist/**", "**/out/**", "**/release/**", "**/fonts/**"],
+  "ignorePattern": [
+    "(?:import|export)\\s[^;]*?\\sfrom\\s*['\"][^'\"]+['\"];?",
+    "import\\s*['\"][^'\"]+['\"];?"
+  ],
   "gitignore": true,
   "reporters": ["console"],
   "absolute": false
