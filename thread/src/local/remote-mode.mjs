@@ -5,13 +5,22 @@ import { coordHome } from './coord-home.mjs';
 
 const SWITCH_FILE = 'remote.json';
 
+const openUntil = (state, project) => {
+  const open = project ? state?.syncs?.[project]?.open : undefined;
+  const until = Date.parse(open?.until ?? '');
+  return Number.isFinite(until) ? until : 0;
+};
+
 /**
  * @param {string} [home] the coord home
+ * @param {string} [project] the project key; an open sync window of that project counts as remote while it lasts
+ * @param {number} [now] the time to judge the window against
  * @returns {'local' | 'remote'}
  */
-const remoteMode = (home = coordHome()) => {
+const remoteMode = (home = coordHome(), project = process.env.COORD_PROJECT, now = Date.now()) => {
   try {
-    return JSON.parse(readFileSync(join(home, SWITCH_FILE), 'utf8')).mode === 'remote' ? 'remote' : 'local';
+    const state = JSON.parse(readFileSync(join(home, SWITCH_FILE), 'utf8'));
+    return state.mode === 'remote' || openUntil(state, project) > now ? 'remote' : 'local';
   } catch {
     return 'local';
   }
