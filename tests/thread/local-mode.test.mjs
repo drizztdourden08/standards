@@ -51,6 +51,16 @@ describe('K1 the mode switch', { tags: ['standard'] }, () => {
     expect(isLocalMode()).toBe(false);
   });
 
+  it('is remote while the project has an open sync window, and local again after it', () => {
+    const now = Date.parse('2026-12-21T10:00:00Z');
+    const open = { at: '2026-12-21T09:50:00Z', until: '2026-12-21T10:20:00Z' };
+    writeFileSync(join(home, 'remote.json'), JSON.stringify({ schema: 1, mode: 'local', syncs: { abc1234: { open } } }));
+    expect(remoteMode(home, 'abc1234', now)).toBe('remote');
+    expect(remoteMode(home, 'other99', now)).toBe('local');
+    expect(remoteMode(home, undefined, now)).toBe('local');
+    expect(remoteMode(home, 'abc1234', Date.parse('2026-12-21T10:30:00Z'))).toBe('local');
+  });
+
   it('keeps gh, fetch and push unused in local mode', () => {
     expect(tryGh(['pr', 'list'], '.')).toBeNull();
     expect(() => ghLoud(['pr', 'create'], '.')).toThrow(/local mode/);
