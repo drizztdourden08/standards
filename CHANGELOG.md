@@ -1,5 +1,11 @@
 # @drizztdourden08/standards
 
+## 0.19.0
+
+### Minor Changes
+
+- 5c2dd25: The thread tools treat a project's open sync window as remote mode while it lasts. `remoteMode(home, project)` reads `syncs.<project>.open.until` in `remote.json`, so a lead can push and open pull requests during its claimed sync while the global mode stays local. The project comes from `COORD_PROJECT` when it is not passed.
+
 ## 0.18.7
 
 ### Patch Changes
