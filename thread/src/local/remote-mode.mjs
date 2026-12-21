@@ -13,7 +13,7 @@ const openUntil = (state, project) => {
 
 /**
  * @param {string} [home] the coord home
- * @param {string} [project] the project key; an open sync window of that project counts as remote while it lasts
+ * @param {string} [project] the project key; its open sync window counts as remote
  * @param {number} [now] the time to judge the window against
  * @returns {'local' | 'remote'}
  */
