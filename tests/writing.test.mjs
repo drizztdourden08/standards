@@ -60,6 +60,13 @@ describe('locale-based ai warning', { tags: ['standard'] }, () => {
     expect(findSlop('torna ai menu', { groups }).map((hit) => hit.group)).toEqual(['brand']);
   });
 
+  it('passes ai after an elided letter, as in the French j\'ai', () => {
+    const groups = ['brand', 'brand-ambiguous'];
+    expect(findSlop("j'ai fini, qu'ai-je dit, je n'ai rien", { groups, locale: 'fr' })).toEqual([]);
+    expect(findSlop("J'AI", { groups })).toEqual([]);
+    expect(findSlop("the 'ai' word", { groups }).map((hit) => hit.group)).toEqual(['brand']);
+  });
+
   it('keeps a real tool name in the brand group in an Italian file', () => {
     expect(findSlop('usa ChatGPT', { groups: ['brand', 'brand-ambiguous'], locale: 'it' }).map((hit) => hit.group)).toEqual(['brand']);
   });
