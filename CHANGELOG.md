@@ -1,5 +1,11 @@
 # @drizztdourden08/standards
 
+## 0.19.1
+
+### Patch Changes
+
+- 0b53858: The brand-word check passes `ai` right after an elided letter, as in the French `j'ai` or `n'ai`. A quoted `'ai'` is still flagged.
+
 ## 0.19.0
 
 ### Minor Changes
