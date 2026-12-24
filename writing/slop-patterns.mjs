@@ -104,9 +104,9 @@ const PATTERNS = [
     group: 'brand',
     foreignGroup: 'brand-ambiguous',
     languages: ['it', 'ja'],
-    re: new RegExp(`(?<![\\w$])(?:${AMBIGUOUS_BRAND_WORDS})(?![\\w$])`, 'gi'),
+    re: new RegExp(`(?<![\\w$])(?<![a-z]')(?:${AMBIGUOUS_BRAND_WORDS})(?![\\w$])`, 'gi'),
     advice: 'These projects do not name this kind of tool or its vendor. Say what the code does, or delete the word.',
-    foreignRe: new RegExp(`(?<![\\w$])(?:${AMBIGUOUS_BRAND_WORDS.toUpperCase()})(?![\\w$])`, 'g'),
+    foreignRe: new RegExp(`(?<![\\w$])(?<![a-z]')(?:${AMBIGUOUS_BRAND_WORDS.toUpperCase()})(?![\\w$])`, 'g'),
     foreignAdvice: 'In Italian or Japanese the lower-case word ai is a plain word. Upper-case AI names the tool: leave it only when the text means the letters, or rewrite it.',
   },
   {
