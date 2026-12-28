@@ -31,6 +31,12 @@ describe('brock ci --localpkg logic', { tags: ['critical'] }, () => {
     expect(step.command).toBe('pnpm run test --base mb1');
   });
 
+  it('runs the PR tests with --base, after lint and before the build', () => {
+    const steps = planSteps({ workspace: { ...workspace, gate: { scripts: ['app:build', 'test:pr', 'lint'] } }, scope });
+    expect(steps.map((entry) => entry.name)).toEqual(['install', 'lint', 'test:pr', 'app:build']);
+    expect(steps[2].command).toBe('pnpm run test:pr --base mb1');
+  });
+
   it('keeps the old key without local builds and changes it with them', () => {
     expect(keyOf(planned, null)).toBe(keyOf(planned));
     expect(keyOf(planned, local())).not.toBe(keyOf(planned));
