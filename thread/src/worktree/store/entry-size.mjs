@@ -2,19 +2,16 @@
 import { lstatSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const add = (path, total) => {
-  const stat = lstatSync(path);
-  total.written = Math.max(total.written, stat.mtimeMs);
-  if (stat.isFile()) total.bytes += stat.size;
-  if (!stat.isDirectory()) return total;
-  for (const name of readdirSync(path)) add(join(path, name), total);
-  return total;
+const sizeOf = (path, entry) => {
+  if (entry.isDirectory()) return entrySize(path);
+  return entry.isFile() ? lstatSync(path).size : 0;
 };
 
 /**
  * @param {string} dir a store entry
- * @returns {{ bytes: number, written: number }} the file bytes and the last write time, links not followed
+ * @returns {number} the file bytes, links not followed
  */
-const entrySize = (dir) => add(dir, { bytes: 0, written: 0 });
+const entrySize = (dir) => readdirSync(dir, { withFileTypes: true })
+  .reduce((sum, entry) => sum + sizeOf(join(dir, entry.name), entry), 0);
 
 export { entrySize };
