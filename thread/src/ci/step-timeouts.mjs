@@ -1,7 +1,7 @@
 /* @layer tooling-scripts @kind logic */
 import { LOCK_SLACK_MS } from './ci.constants.mjs';
 
-const DEFAULT_MINUTES = Object.freeze({ install: 10, structure: 5, 'lint:md': 5, lint: 15, test: 20, 'app:build': 10 });
+const DEFAULT_MINUTES = Object.freeze({ install: 10, structure: 5, 'lint:md': 5, lint: 15, test: 20, 'test:pr': 20, 'app:build': 10 });
 const RELEASE_MINUTES = Object.freeze({ lint: 45 });
 const FALLBACK_MINUTES = 30;
 

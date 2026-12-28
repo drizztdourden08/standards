@@ -1,6 +1,7 @@
 /* @layer tooling-scripts @kind logic */
 
-const ORDER = ['structure', 'lint:md', 'lint', 'test', 'app:build'];
+const ORDER = ['structure', 'lint:md', 'lint', 'test', 'test:pr', 'app:build'];
+const TEST_SCRIPTS = ['test', 'test:pr'];
 
 const rank = (script) => {
   const at = ORDER.indexOf(script);
@@ -22,7 +23,7 @@ const inRunOrder = (scripts) => [...scripts].sort((a, b) => rank(a) - rank(b));
 const scriptStep = (script, place, scope) => {
   const step = { name: script, command: `pnpm run ${script}`, ...place };
   if (!scope) return step;
-  if (script === 'test') return { ...step, command: `pnpm run test --base ${scope.testRef}` };
+  if (TEST_SCRIPTS.includes(script)) return { ...step, command: `pnpm run ${script} --base ${scope.testRef}` };
   if (script !== 'lint') return step;
   return { ...step, stepEnv: { BROCK_LINT_MODE: scope.lintMode, BROCK_LINT_COMMITTED_ONLY: '1', ...(scope.lintBase ? { BROCK_LINT_BASE: scope.lintBase } : {}) } };
 };
