@@ -31,11 +31,7 @@ const userHolds = (user, { links, repo, now }) => {
   return linked || isRecent(user.createdAt, now) || isLocked(user, repo);
 };
 
-const cannotTell = (entry) => {
-  if (!entry.record) return true;
-  if (entry.users) return entry.users.some((user) => !user.worktree);
-  return !entry.record.source || !existsSync(entry.record.source);
-};
+const cannotTell = (entry) => !entry.record || !entry.users || entry.users.some((user) => !user.worktree);
 
 const judge = (entry, context) => {
   const dir = realpathSync.native(entry.dir);

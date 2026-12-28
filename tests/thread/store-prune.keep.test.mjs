@@ -52,6 +52,14 @@ describe('K3 store prune removes only what no worktree uses', { tags: ['critical
     expect(existsSync(entry)).toBe(false);
   });
 
+  it('keeps an entry that has no user records, whose users nobody listed', async () => {
+    const { source, target, entry } = await cloned();
+    await remove(target, 'node_modules');
+    await remove(target, 'packages/pkg/node_modules');
+    await deleteTree({ owner: entry, target: join(entry, 'users'), mains: [] });
+    expect(planFor(source)).toMatchObject({ drop: [], kept: 1 });
+  });
+
   it('removes nothing on a dry run', async () => {
     const { source, target, entry } = await cloned();
     await remove(target, 'node_modules');
