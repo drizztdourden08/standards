@@ -42,7 +42,7 @@ const walk = (dir, found) => {
 
 /**
  * @param {string} checkout
- * @returns {string[]} where the package links of every node_modules of the checkout lead
+ * @returns {string[]} where the checkout's package links lead
  */
 const checkoutLinks = (checkout) => walk(checkout, []);
 
