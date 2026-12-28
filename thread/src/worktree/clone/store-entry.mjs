@@ -109,4 +109,4 @@ const storeIsComplete = (dir, key) => storeDamage(dir, key).length === 0;
  */
 const findStore = (root, key) => entriesFor(root, key).find((item) => storeIsComplete(item.dir, key))?.dir ?? null;
 
-export { describeStore, entriesFor, entryOf, findStore, PACKAGES, storeDamage, storeIsComplete };
+export { describeStore, entriesFor, entryOf, findStore, PACKAGES, readStoreRecord, storeDamage, storeIsComplete };

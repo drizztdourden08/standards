@@ -287,6 +287,9 @@ The core allows `{Name}.usage.ts` in every component folder and requires it nowh
 | `release` | cut a release from its note, on GitHub or with `--local` |
 | `ci` | run the gate steps of the repo's workflow here |
 | `replay` | plan and run the replay of local work to the remote |
+| `store` | `store prune` frees disk in the shared `node_modules` store |
+
+`thread store prune` lists the shared store entries that no live worktree links into, with their size and last write date. It removes nothing without `--apply`, which deletes links first and also drops dead user records from the entries it keeps. An entry stays when a clone lock holds it, when it was built or used within the last hour, or when its use cannot be told. Sizes count hardlinked files, so the disk space freed can be smaller.
 
 Three exports:
 

@@ -1,5 +1,5 @@
 /* @layer tooling-scripts @kind logic */
-const BOOLEAN_FLAGS = new Set(['here', 'localpkg', 'no-cache']);
+const BOOLEAN_FLAGS = new Set(['apply', 'here', 'localpkg', 'no-cache']);
 
 /**
  * @param {string[]} argv

@@ -5,6 +5,7 @@ import { prVerb } from '../pr/pr-verb.mjs';
 import { releaseVerb } from '../release/release-verb.mjs';
 import { ciVerb } from '../ci/ci-verb.mjs';
 import { replayVerb } from '../replay/replay-verb.mjs';
+import { storeVerb } from '../worktree/store/store-verb.mjs';
 
 const CORE_VERBS = Object.freeze({
   worktree: worktreeVerb,
@@ -13,6 +14,7 @@ const CORE_VERBS = Object.freeze({
   release: releaseVerb,
   ci: ciVerb,
   replay: replayVerb,
+  store: storeVerb,
 });
 
 export { CORE_VERBS };
