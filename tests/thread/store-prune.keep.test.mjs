@@ -19,7 +19,7 @@ const cloned = async () => {
   return { source, target, entry: join(store, '..', '..') };
 };
 
-const planFor = (source) => planPrune({ root: storeRootOf(), repo: source, now: Date.now() + TOMORROW });
+const planFor = (source) => planPrune({ root: storeRootOf(), repo: source, now: Date.now() + TOMORROW, sized: true });
 
 const apply = (source, plan) => applyPrune({ root: storeRootOf(), plan, mains: [source], log: () => {} });
 
