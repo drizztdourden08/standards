@@ -7,7 +7,7 @@ const USAGE = `standards <command> [--root <dir>]
 
   lint [--all] [--base <ref>]
                        typecheck, eslint, stylelint, prose, knip and jscpd; only the files changed against the base
-                       branch by default, --all for everything (knip runs with --all only)
+                       branch by default, --all for everything
   test [changed|pr|e2e] [files] [--base <ref>] [vitest args]
                        the tests related to the files changed against the base, or to the files given: changed =
                        critical, pr = critical and standard, e2e = e2e; each test file runs once; changed and pr take a
