@@ -1,5 +1,15 @@
 # @drizztdourden08/standards
 
+## 0.20.0
+
+### Minor Changes
+
+- 6f9f840: The new thread verb `store prune` removes the shared `node_modules` store entries that no live worktree uses. It is a dry run unless you add `--apply`.
+
+### Patch Changes
+
+- 64754c8: A local check run now limits the `test:pr` step to the files changed since the merge base, and runs it after lint, the same as `test`.
+
 ## 0.19.1
 
 ### Patch Changes
