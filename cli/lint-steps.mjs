@@ -57,14 +57,13 @@ const targetsOf = (plan, styleGlobs, rootDir) => {
  */
 const lintSteps = ({ rootDir, lint, plan }) => {
   const theirs = [rootDir, OWN_ROOT];
-  const changed = plan.mode === 'changed';
   const targets = targetsOf(plan, lint.stylelint ?? ['**/*.css'], rootDir);
   const steps = [
     existsSync(join(rootDir, 'tsconfig.json')) && tool('typecheck', 'typescript', theirs, ['--noEmit']),
     eslintStep(theirs, targets.eslint),
     stylelintStep(theirs, rootDir, targets.stylelint),
     standards('prose', ['prose', '--root', rootDir]),
-    !changed && standards('knip', ['knip']),
+    standards('knip', ['knip']),
     targets.jscpd.length && tool('jscpd', 'jscpd', theirs, jscpdArgs(rootDir, targets.jscpd)),
   ];
   return steps.filter(Boolean).filter((step) => !(lint.skip ?? []).includes(step.id));
