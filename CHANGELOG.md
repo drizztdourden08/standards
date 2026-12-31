@@ -1,5 +1,11 @@
 # @drizztdourden08/standards
 
+## 0.21.1
+
+### Patch Changes
+
+- 7c4915a: `launch --prod` starts a build whose preload is `preload.cjs`, the file an app with `product.window.sandbox: true` builds.
+
 ## 0.21.0
 
 ### Minor Changes
