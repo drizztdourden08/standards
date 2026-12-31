@@ -25,8 +25,12 @@ afterAll(() => {
 });
 
 describe('K1 distProblem', { tags: ['critical'] }, () => {
-  it('passes a full build', () => {
-    expect(distProblem(appWith({ 'dist/electron/main.js': 60, 'dist/preload/preload.mjs': 55, 'dist/renderer/index.html': 50 }))).toBeNull();
+  it.each(['preload.mjs', 'preload.cjs'])('passes a full build with %s', (preload) => {
+    expect(distProblem(appWith({ 'dist/electron/main.js': 60, [`dist/preload/${preload}`]: 55, 'dist/renderer/index.html': 50 }))).toBeNull();
+  });
+
+  it('names both preloads when there is none', () => {
+    expect(distProblem(appWith({ 'dist/electron/main.js': 60, 'dist/renderer/index.html': 50 }))).toMatch(/preload\.mjs or .*preload\.cjs is missing/);
   });
 
   it('names the missing output, as a dev launch leaves no renderer', () => {
